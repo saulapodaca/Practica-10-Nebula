@@ -18,13 +18,13 @@
 
 <body>
     <% if (session.getAttribute("usuario") == null) {
-                response.sendRedirect("iniciar-sesion.jsp");
-            }%>
-            <%@include file="/WEB-INF/jsp/fragments/header.jspf" %>        
+            response.sendRedirect("iniciar-sesion.jsp");
+        }%>
+    <%@include file="/WEB-INF/jsp/fragments/header.jspf" %>        
 
-                <c:if test="${sessionScope.usuario != null}">
-                <h2>Bienvenido ${sessionScope.usuario}</h2>
-            </c:if>
+    <c:if test="${sessionScope.usuario != null}">
+        <h2>Bienvenido ${sessionScope.usuario.correo}</h2>
+    </c:if>
     <header class="princpal hero">
         <img src="${pageContext.request.contextPath}/assets/img/cover.jpg" />
         <h1>Tu música en la <span>nube</span> y en tu <span>espacio</span>.</h1>

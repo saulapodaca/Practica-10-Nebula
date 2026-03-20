@@ -22,6 +22,7 @@
         <li><a href="${pageContext.request.contextPath}/views/application/about.jsp">Nosotros</a></li>
         <li><a href="${pageContext.request.contextPath}/comunidad">Comunidad</a></li>
         <li><a href="${pageContext.request.contextPath}/views/auth/iniciar-sesion.jsp">Cerrar Sesión</a></li>
+        <li><a href="${pageContext.request.contextPath}/albums">Albums</a></li>
     </ul>
 
 </nav>

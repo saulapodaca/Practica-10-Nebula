@@ -35,11 +35,15 @@ public class AutenticacionServlet extends HttpServlet {
 
         try {
             Usuario usuario = usuarioService.autenticar(correo, contrasenia);
+            HttpSession sesionAnterior = request.getSession(false);
+            
+            if (sesionAnterior!=null){
+                sesionAnterior.invalidate();
+            }
+            
             HttpSession sesion = request.getSession(true);
-
-            sesion.setAttribute("correo", usuario.getCorreo());
-            sesion.setAttribute("usuario", usuario.getNombre());
-            sesion.setAttribute("nombre", usuario.getNombre());
+            
+            sesion.setAttribute("correo", usuario);
 
             request.getRequestDispatcher("/index.jsp").forward(request, response); //ocupamos acceder a datos de la request en el index
         } catch (IllegalArgumentException e) {
